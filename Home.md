@@ -1,6 +1,6 @@
 # My problem : 
-• HP Pavilion DV6 US version (AMD with AMD/ATI GPU) laptop Fan always running at maximum after a while.
-• using Lubuntu 18.04 (Light Ubuntu).
+* HP Pavilion DV6 US version (AMD with AMD/ATI GPU) laptop Fan always running at maximum after a while.
+* Using Lubuntu 18.04 (Light Ubuntu).
 
 # General solution :  
 
@@ -10,25 +10,26 @@ This paper only covers my efforts to set the GPU power/frequency profiles to the
 
 # My GPU configuration : 
 
-" lspci | grep VGA” gives : 
+"lspci | grep VGA” gives : 
 
 01:05.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] RS880M [Mobility Radeon HD 4225/4250]
 
-using open source AMD/ATI Radeon video driver provided by Linux.
+Using open source AMD/ATI Radeon video driver provided by Linux.
 
 According to some comments seen on forums, this open-source Radeon driver is not good with power management on laptops (--> fan always running full speed). [1]
 
 # What I found through my investigations and research :
 
-    • Even when setting CPU mode is set to “powersave” via different tools, Fan is always noisy and running at max speed after a while.
-    • This could be due as well to the GPU being configured at maximum performance by (L)Unbuntu 18.04 and therefore warming up so much that the Fan need to run at maximum speed.
-    • The biggest issue is that Lubuntu 18.04 sets the power profiles always to high on this configuration by default, making the CPU/GPU running highest voltage/highest frequency so that the fan is always forced to be at maximum speed and noise to try to cool down the CPU/GPU unit, not using any dynamic power management control.
-Background and Info retrieved from different sites/forum discussions about GPU power management settings : 
+* Even when setting CPU mode is set to “powersave” via different tools, Fan is always noisy and running at max speed after a while.
+* This could be due as well to the GPU being configured at maximum performance by (L)Unbuntu 18.04 and therefore warming up so much that the Fan need to run at maximum speed.
+* The biggest issue is that Lubuntu 18.04 sets the power profiles always to high on this configuration by default, making the CPU/GPU running highest voltage/highest frequency so that the fan is always forced to be at maximum speed and noise to try to cool down the CPU/GPU unit, not using any dynamic power management control.
+
+# Background and Info retrieved from different sites/forum discussions about GPU power management settings : 
 
 For this kind of GPU [AMD/ATI] RS880M [Mobility Radeon HD 4225/4250], Linux provides free Radeon drivers using “KMS”.
 
 The other alternative would be to use proprietary drivers from AMD/ATI, so called Fglrx / Catalyst legacy drivers (RIP). 
-    • However those drivers are only working / compatible with older versions of Linux Kernel, used previously up to Ubuntu 12.04. 
+* However those drivers are only working / compatible with older versions of Linux Kernel, used previously up to Ubuntu 12.04. 
 
 And so nowadays for older AMD/ATI GPU processors like Radeo HD 4225/4250, the only solution available is the free open source driver from Linux mentioned above. 
 
@@ -146,10 +147,10 @@ Radeon-tray — A small program to control the power profiles of your Radeon ca
 
 Sources : 
 [1] : https://ubuntuforums.org/showthread.php?t=2149966 : 
-    • Forum discussion, source of most of my crucial findings.
+* Forum discussion, source of most of my crucial findings.
 
 [2] : http://www.x.org/wiki/RadeonFeature#...gement_Options
-    • 2nd source where I started to find about
+* 2nd source where I started to find about
  ◦ Type of AMD/ATI GPU / name / marketing name
  ◦ KMS Power Management options
      ▪ dpm
@@ -157,11 +158,11 @@ Sources :
      ▪ dynpm 
 
 [3] : https://forum.ubuntu-gr.org/viewtopic.php?p=247573
-    • Page in Russian but can be automatically translated if using Google Chrome and its translation options.
-    • Used to find out the /etc/rc.local file to permanently configure dpm/dynpm/profile options.
+* Page in Russian but can be automatically translated if using Google Chrome and its translation options.
+* Used to find out the /etc/rc.local file to permanently configure dpm/dynpm/profile options.
 
 [4] : https://www.techfry.com/linux-tutorial/how-to-enable-etc-rc-local-for-running-commands-on-linux-boot
-    • Helping to create the /etc/rc.local init configuration file.
+* Helping to create the /etc/rc.local init configuration file.
 
 [5] : https://wiki.archlinux.org/index.php/ATI
-    • Very nice explanations as well about dpm/profile/dynpm methods, sometimes using same sources as [1].
+* Very nice explanations as well about dpm/profile/dynpm methods, sometimes using same sources as [1].
