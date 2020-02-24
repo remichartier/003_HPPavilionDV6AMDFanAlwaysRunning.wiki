@@ -110,45 +110,58 @@ The pm code supports three basic methods:
 
 You can select the methods via sysfs [ie via modifying configuration files]. 
 
-For “dynpm” and “profile” methods : 
-* Make sure via “sudo gedit /etc/default/grub” that : 
-1. GRUB_CMDLINE_LINUX_DEFAULT="quiet splash" ie does not contain “radeon.dpm=1”.
-1. if modified --> “sudo update-grub”, then reboot.
+### For “dynpm” and “profile” methods : 
+
+Make sure via “sudo gedit /etc/default/grub” that : 
+* GRUB_CMDLINE_LINUX_DEFAULT="quiet splash" ie does not contain “radeon.dpm=1”.
+* if modified --> “sudo update-grub”, then reboot.
 
 `Echo "dynpm" or "profile" to /sys/class/drm/card0/device/power_method. `
 
-* However it will fail due to permission access rights.
-* [1] provides a solution for this : for those kind of “permission denied” issues, one of the solution is to do as below for instance : 
+However it will fail due to permission access rights.
+
+[1] provides a solution for this : for those kind of “permission denied” issues, one of the solution is to do as below for instance : 
 `echo "profile" | sudo tee /sys/class/drm/card0/device/device/power_method`
-* The other solution would be to be root/su users in order to be able to edit this kind of configuration file.
-* Then you can configure the “dynpm” or “profile” methods with the power_profile files to set the profiles corresponding to the methods you choose : 
-* for instance : 
+
+The other solution would be to be root/su users in order to be able to edit this kind of configuration file.
+
+Then you can configure the “dynpm” or “profile” methods with the power_profile files to set the profiles corresponding to the methods you choose : 
+
+For instance : 
 `echo "low" | sudo tee /sys/class/drm/card0/device/power_profile`
-* Please note that the 2 above files modifications are only valid during current session and will be overwritten at next laptop boot. You need to proceed to following steps to make those power method and profile choices permanent for future reboots : 
-Configure file /etc/rc.local :
-This file for me was not even existing.
-I needed to log as “su” to create it following.
-Please refer to links [3] or [4] if file /etc/rc.local does not exist yet on your system.
-Add the configuration lines  before the last line of the file (exit 0), for instance : 
+
+Please note that the 2 above files modifications are only valid during current session and will be overwritten at next laptop boot. You need to proceed to following steps to make those power method and profile choices permanent for future reboots : 
+* Configure file /etc/rc.local
+* This file for me was not even existing.
+* I needed to log as “su” to create it following.
+* Please refer to links [3] or [4] if file /etc/rc.local does not exist yet on your system.
+* Add the configuration lines  before the last line of the file (exit 0), for instance : 
 `(sleep 30 ; echo low > /sys/class/drm/card0/device/power_profile) &`
 `(sleep 35 ; echo dynpm > /sys/class/drm/card0/device/power_method) &`
 
-For "dpm" method : 
-It must be selected at boot (via radeon.dpm=1) and is only supported on R6xx and newer asics. To know what are R6xx and newer asics, please see [2].
+### For "dpm" method : 
+
+It must be selected at boot (via radeon.dpm=1) and it is only supported on R6xx and newer asics. To know what are R6xx and newer asics, please see [2].
+
 `“sudo gedit /etc/default/grub”`
+
 Add this variable with radeon.dpm=1
+
 `GRUB_CMDLINE_LINUX_DEFAULT="quiet splash radeon.dpm=1"`
+
 if grub file changed, → “sudo update-grub” and reboot laptop.
+
 For more configuration, 2 files are used. Note that those files are not available if computer is started in non dpm mode.
+
 Those 2 files will be visible at the 1st reboot of the laptop with dpm mode activated or at following reboots.
-/sys/class/drm/card0/device/power_dpm_state
+`/sys/class/drm/card0/device/power_dpm_state`
 can take values : battery, balanced, performance.
-/sys/class/drm/card0/device/power_dpm_force_performance_level
+`/sys/class/drm/card0/device/power_dpm_force_performance_level`
 can take values : auto, low, high.
 
 To configure specific dpm state and performance to low, do the following : 
-echo battery | sudo tee /sys/class/drm/card0/device/power_dpm_state
-echo low | sudo tee /sys/class/drm/card0/device/power_dpm_force_performance_level
+`echo battery | sudo tee /sys/class/drm/card0/device/power_dpm_state`
+`echo low | sudo tee /sys/class/drm/card0/device/power_dpm_force_performance_level`
 
 Commandline Tools
 radcard - A script to get and set DPM power states and levels
