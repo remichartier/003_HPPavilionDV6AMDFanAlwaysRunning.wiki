@@ -26,7 +26,7 @@ According to some comments seen on forums, this open-source Radeon driver is not
 * This could be due as well to the GPU being configured at maximum performance by (L)Unbuntu 18.04 and therefore warming up so much that the Fan need to run at maximum speed.
 * The biggest issue is that Lubuntu 18.04 sets the power profiles always to high on this configuration by default, making the CPU/GPU running highest voltage/highest frequency so that the fan is always forced to be at maximum speed and noise to try to cool down the CPU/GPU unit, not using any dynamic power management control.
 
-# Background and Info retrieved from different sites/forum discussions about GPU power management settings : 
+# Background and Info retrieved from different sites/forums discussions about GPU power management settings : 
 
 For this kind of GPU [AMD/ATI] RS880M [Mobility Radeon HD 4225/4250], Linux provides free Radeon drivers using “KMS”.
 
