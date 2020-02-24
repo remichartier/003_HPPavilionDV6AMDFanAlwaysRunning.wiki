@@ -1,24 +1,24 @@
-My problem : 
+# My problem : 
 • HP Pavilion DV6 US version (AMD with AMD/ATI GPU) laptop Fan always running at maximum after a while.
 • using Lubuntu 18.04 (Light Ubuntu).
 
-General solution :  
+# General solution :  
 
 Try setting both the CPU and GPU power/frequency profiles to low and see if it helps.
 
 This paper only covers my efforts to set the GPU power/frequency profiles to the lowest possible in an attempt to reduce drastically the fan speed and noise of my HP Pavilion DV6 AMD laptop.
 
-My GPU configuration : 
+# My GPU configuration : 
 
 " lspci | grep VGA” gives : 
 
-    • 01:05.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] RS880M [Mobility Radeon HD 4225/4250]
+01:05.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] RS880M [Mobility Radeon HD 4225/4250]
 
 using open source AMD/ATI Radeon video driver provided by Linux.
 
 According to some comments seen on forums, this open-source Radeon driver is not good with power management on laptops (--> fan always running full speed). [1]
 
-What I found through my investigations and research :
+# What I found through my investigations and research :
 
     • Even when setting CPU mode is set to “powersave” via different tools, Fan is always noisy and running at max speed after a while.
     • This could be due as well to the GPU being configured at maximum performance by (L)Unbuntu 18.04 and therefore warming up so much that the Fan need to run at maximum speed.
@@ -84,7 +84,7 @@ Power management is supported on all asics (r1xx-evergreen) that include the app
      ▪ low enforces the lowest performance level
      ▪ high enforces the highest performance level
 
-Steps to set different power management settings : 
+# Steps to set different power management settings : 
 
 The pm code supports three basic methods:
 
