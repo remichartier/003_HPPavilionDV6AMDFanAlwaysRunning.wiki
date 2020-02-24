@@ -46,60 +46,66 @@ Kernel 2.6.35 or newer is required. The pm code supports three basic methods:
 1. "profile"
 1. "dpm"
 
-Way to select the different power management methods are detailed later below in this document.
+Ways to select the different power management methods are detailed later below in this document.
+
 Note :  "dpm" support is only supported on R6xx and newer asics.
+
 Controlling the fan speed directly is not possible (and would be very dangerous), but it can be lowered by setting lower power profile.
-The "dynpm" method = Dynamic frequency switching (Old method). 
+
+### The "dynpm" method = Dynamic frequency switching (Old method). 
+
 This method dynamically changes the frequency depending on GPU load,dynamically changes the clocks based on the number of pending fences, so performance is ramped up when running GPU intensive apps, and ramped down when the GPU is idle. The reclocking is attemped during vertical blanking periods, but due to the timing of the reclocking functions, doesn't not always complete in the blanking period, which can lead to flicker in the display. Due to this, dynpm only works when a single head is active.
 
-The “profile” method : Profile-based frequency switching
+### The “profile” method : Profile-based frequency switching
+
 This method will allow you to select one of the five profiles (described below). Different profiles, for the most part, end up changing the frequency/voltage of the GPU. This method is not as aggressive, but is more stable and flicker free and works with multiple heads active.
 
 The "profile" method exposes five profiles that can be selected from:
-     1. "default"
-     2. "auto"
-     3. "low"
-     4. "mid"
-     5. "high"
-     ▪ "default" uses the default clocks and does not change the power state. This is the default behavior.
-     ▪ "auto" selects between "mid" and "high" power states based on whether the system is on battery power or not. The "low" power state are selected when the monitors are in the dpms off state.
-     ▪ "low" forces the gpu to be in the low power state all the time. Note that "low" can cause display problems on some laptops; this is why auto does not use "low" when displays are active.
-     ▪ "mid" forces the gpu to be in the "mid" power state all the time. The "low" power state is selected when the monitors are in the dpms off state.
-     ▪ "high" forces the gpu to be in the "high" power state all the time. The "low" power state is selected when the monitors are in the dpms off state. The "profile" method is not as agressive as "dynpm," but is currently much more stable and flicker free and works with multiple heads active.
+1. "default"
+1. "auto"
+1. "low"
+1. "mid"
+1. "high"
 
-The “dpm”  method : Dynamic power management
+1. "default" uses the default clocks and does not change the power state. This is the default behavior.
+1. "auto" selects between "mid" and "high" power states based on whether the system is on battery power or not. The "low" power state are selected when the monitors are in the dpms off state.
+1. "low" forces the gpu to be in the low power state all the time. Note that "low" can cause display problems on some laptops; this is why auto does not use "low" when displays are active.
+1. "mid" forces the gpu to be in the "mid" power state all the time. The "low" power state is selected when the monitors are in the dpms off state.
+1. "high" forces the gpu to be in the "high" power state all the time. The "low" power state is selected when the monitors are in the dpms off state. The "profile" method is not as agressive as "dynpm," but is currently much more stable and flicker free and works with multiple heads active.
+
+### The “dpm”  method : Dynamic power management
 
 The "dpm" method uses hardware on the GPU to dynamically change the clocks and voltage based on GPU load. It also enables clock and power gating.
 Power management is supported on all asics (r1xx-evergreen) that include the appropriate power state tables in the vbios; not all boards do (especially older desktop cards). "dpm" is only supported on R6xx and newer asics.
 
- ◦ Tip: DPM works on R6xx gpus, but is not enabled by default in the kernel (only R7xx and up). Cf model numbers in [2].
+* Tip: DPM works on R6xx gpus, but is not enabled by default in the kernel (only R7xx and up). Cf model numbers in [2].
 
- ◦ With the radeon driver, power saving is disabled by default and has to be enabled manually if desired.
+*  With the radeon driver, power saving is disabled by default and has to be enabled manually if desired.
 
- ◦ Unlike dynpm, the "dpm" method uses hardware on the GPU to dynamically change the clocks and voltage based on GPU load. It also enables clock and power gating.
+* Unlike dynpm, the "dpm" method uses hardware on the GPU to dynamically change the clocks and voltage based on GPU load. It also enables clock and power gating.
 
- ◦ There are 3 operation modes to choose from:
-     ▪ battery lowest power consumption
-     ▪ balanced sane default
-     ▪ performance highest performance
+There are 3 operation modes to choose from:
+1. battery lowest power consumption
+1. balanced sane default
+1. performance highest performance
 
- ◦ There are 3 performance modes : 
-     ▪ auto default; uses all levels in the power state
-     ▪ low enforces the lowest performance level
-     ▪ high enforces the highest performance level
+There are 3 performance modes : 
+1. auto default; uses all levels in the power state
+1. low enforces the lowest performance level
+1. high enforces the highest performance level
 
 # Steps to set different power management settings : 
 
 The pm code supports three basic methods:
 
+1. “dynpm” : is an old method.
+1. “profile” : is rather static setting, not much dynamic change but may be the best to make sure laptop will keep at low gpu power/frequency.
+1. “dpm” : latest dynamic power management method for the GPU AMD/ATI Radeon.
 
-    1 “dynpm” : is an old method.
-    2 “profile” : is rather static setting, not much dynamic change but may be the best to make sure laptop will keep at low gpu power/frequency.
-    3 “dpm” : latest dynamic power management method for the GPU AMD/ATI Radeon.
-
-Improved extracts from [2] + [5] : 
+## Improved extracts from [2] + [5] : 
 
 You can select the methods via sysfs [ie via modifying configuration files]. 
+
 For “dynpm” and “profile” methods : 
     • Make sure via “sudo gedit /etc/default/grub” that : 
  ◦ GRUB_CMDLINE_LINUX_DEFAULT="quiet splash" ie does not contain “radeon.dpm=1”.
