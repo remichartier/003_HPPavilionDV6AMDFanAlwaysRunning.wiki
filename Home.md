@@ -39,9 +39,11 @@ And according to some comments I’ve seen on forums, this driver works great bu
 
 ## Extracts from [2] and [5] :
 
-KMS Power Management Options
+KMS Power Management Options.
 KMS = Kernel Mode Setting. Method for setting display resolution and depth in the kernel space rather than user space.
-Kernel 2.6.35 or newer is required. The pm code supports three basic methods:
+Kernel 2.6.35 or newer is required. 
+
+The pm code supports three basic methods:
 1. "dynpm"
 1. "profile"
 1. "dpm"
