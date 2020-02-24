@@ -10,9 +10,11 @@ This paper only covers my efforts to set the GPU power/frequency profiles to the
 
 # My GPU configuration : 
 
-"lspci | grep VGA” gives : 
+`"lspci | grep VGA” `
 
-01:05.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] RS880M [Mobility Radeon HD 4225/4250]
+gives : 
+
+`01:05.0 VGA compatible controller: Advanced Micro Devices, Inc. [AMD/ATI] RS880M [Mobility Radeon HD 4225/4250]`
 
 Using open source AMD/ATI Radeon video driver provided by Linux.
 
@@ -35,14 +37,15 @@ And so nowadays for older AMD/ATI GPU processors like Radeo HD 4225/4250, the on
 
 And according to some comments I’ve seen on forums, this driver works great but is not good for managing Power Management and Fan speed, contrarily to the previous AMD/ATI proprietary drivers.
 
-Extracts from [2] and [5] :
+## Extracts from [2] and [5] :
 
 KMS Power Management Options
 KMS = Kernel Mode Setting. Method for setting display resolution and depth in the kernel space rather than user space.
 Kernel 2.6.35 or newer is required. The pm code supports three basic methods:
-    1. "dynpm"
-    2. "profile"
-    3. "dpm"
+1. "dynpm"
+1. "profile"
+1. "dpm"
+
 Way to select the different power management methods are detailed later below in this document.
 Note :  "dpm" support is only supported on R6xx and newer asics.
 Controlling the fan speed directly is not possible (and would be very dangerous), but it can be lowered by setting lower power profile.
@@ -145,7 +148,7 @@ Graphical tools
 Radeon-tray — A small program to control the power profiles of your Radeon card via systray icon. It is written in PyQt4 and is suitable for non-Gnome users. https://github.com/StuntsPT/Radeon-tray || radeon-trayAUR
 
 
-Sources : 
+# Sources : 
 [1] : https://ubuntuforums.org/showthread.php?t=2149966 : 
 * Forum discussion, source of most of my crucial findings.
 
