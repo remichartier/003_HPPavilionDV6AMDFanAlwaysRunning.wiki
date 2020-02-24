@@ -176,7 +176,7 @@ To configure specific dpm state and performance to low, do the following :
 Commandline Tools : 
 [radcard](https://github.com/superjamie/snippets/blob/master/radcard) - A script to get and set DPM power states and levels
 
-For persitent configuration, same same method as decribed above with /etc/rc.local file
+For persitent configuration, follow same method as decribed above with /etc/rc.local file
 
 Note that [5] gives another way to configure those GPU power settings permanently.
 
